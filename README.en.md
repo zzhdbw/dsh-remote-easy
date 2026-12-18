@@ -25,7 +25,7 @@ git clone https://github.com/zzhdbw/dsh-remote-easy.git
 dsh plugin --profile web add ./dsh-remote-easy
 ```
 
-You can also choose this local directory in **Plugins → Add plugin**, or download `dsh-remote-easy-2.0.1.tgz` from [Releases](https://github.com/zzhdbw/dsh-remote-easy/releases).
+You can also choose this local directory in **Plugins → Add plugin**, or download `dsh-remote-easy-2.0.2.tgz` from [Releases](https://github.com/zzhdbw/dsh-remote-easy/releases).
 
 This fork's `engines.dsh` explicitly includes **DSH 0.3.0-rc.4**. After installation or an upgrade, restart DSH and refresh the page. Check automatic-update status under Settings → Remote workspaces → Preferences.
 
@@ -36,6 +36,8 @@ A local-directory install uses `link:` mode and disables the plugin's built-in s
 1. **Configure a host**: open Settings → Remote workspaces to edit SSH configuration or save credentials. Hosts already in `~/.ssh/config` are listed there — open the row's `…` menu and choose **Edit** to save it as a machine and fill in its login password (the entry is the same `…` menu before and after saving). Opening settings only reads local configuration and never logs in to any host. To check a host, click **Test connection** on that row (or test from its edit form); each click probes only that host.
 2. **Create a workspace**: Add workspace → Remote, then choose a host and folder. Each workspace binds its own host; settings have no folder selection or global active host.
 3. **Develop remotely**: open workspace files or enter IDE mode to edit with syntax highlighting, search, run commands and collaborate with the agent. Files open ready to edit.
+
+When a server has more than one remote workspace, the plugin creates a parent workspace for that server. In DSH's **View options → Group by → Workspace Tree**, its directories are merged under the node named after the machine. A server with only one remote directory is left as it was.
 
 <img src="https://raw.githubusercontent.com/flymysql/dsh-remote/main/docs/shots/workspace-picker-browse.png" alt="Remote folder picker with fixed path and confirmation controls and a large directory list" width="720"/>
 

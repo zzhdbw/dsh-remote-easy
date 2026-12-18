@@ -25,7 +25,7 @@ git clone https://github.com/zzhdbw/dsh-remote-easy.git
 dsh plugin --profile web add ./dsh-remote-easy
 ```
 
-也可以用 DSH 的「插件 → 添加插件」选择这个本地目录，或从 [Releases](https://github.com/zzhdbw/dsh-remote-easy/releases) 下载 `dsh-remote-easy-2.0.1.tgz` 安装包。
+也可以用 DSH 的「插件 → 添加插件」选择这个本地目录，或从 [Releases](https://github.com/zzhdbw/dsh-remote-easy/releases) 下载 `dsh-remote-easy-2.0.2.tgz` 安装包。
 
 本分支的 `engines.dsh` 明确包含 **DSH 0.3.0-rc.4**。安装或升级后，重启 DSH 并刷新页面。自动更新状态在设置 → 远程工作区 → 插件偏好中查看。
 
@@ -36,6 +36,8 @@ dsh plugin --profile web add ./dsh-remote-easy
 1. **配置主机**：设置 → 远程工作区，编辑 SSH 配置或保存主机凭据；直接写在 `~/.ssh/config` 里的 Host 会出现在主机列表中，点该行的「…」菜单 →「编辑」即可保存成机器并填写登录密码（保存前后入口都是同一个「…」菜单）。打开设置页只读取本地配置，不会登录任何主机；需要检查某台主机时点击该行的「检测连接」（或在编辑表单中测试连接），每次点击只探测这一台。
 2. **创建工作区**：添加工作区 → 远程，选择主机与目录。每个工作区独立绑定主机，设置页不选目录或“当前远程机”。
 3. **开始开发**：打开工作区文件或切换 IDE 模式，文件打开即可编辑并显示语法高亮，在远端搜索、运行命令并与 Agent 协作。
+
+同一个服务器有多个远程工作区时，插件会为这台服务器建立一个父级工作区；在 DSH 的「视图选项 → 分组方式 → 按工作区树」中，该服务器的目录会合并到以机器名命名的节点下。只有一台服务器只有一个远程目录时不会额外建组。
 
 <img src="https://raw.githubusercontent.com/flymysql/dsh-remote/main/docs/shots/workspace-picker-browse.png" alt="选择远程目录：固定路径与确认栏，目录列表占据弹窗主要区域" width="720"/>
 

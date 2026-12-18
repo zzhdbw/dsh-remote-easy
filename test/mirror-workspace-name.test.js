@@ -19,6 +19,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
+import path from 'node:path'
 import { createHost, machine } from './harness/plugin-host.js'
 import { startFakeSsh } from './harness/fake-ssh.js'
 
@@ -121,5 +122,24 @@ test('a failing workspace registry never fails the mirror', async () => {
     assert.equal(r.status, 200, 'naming is best-effort; the mirror the user picked must still succeed')
     assert.equal(r.json.ok, true)
     assert.ok(existsSync(r.json.localMirror))
+  })
+})
+
+test('adding a second remote directory creates the server folder for the Workspace Tree', async () => {
+  const registry = fakeWorkspaceRegistry()
+  await withRemote(registry, async ({ host }) => {
+    const first = await host.api.ensureRemoteWorkspace({ remotePath: '/home/user/proj' })
+    assert.equal(registry.rows.length, 1, 'a lone directory is not wrapped in a group')
+
+    const second = await host.api.ensureRemoteWorkspace({ remotePath: '/home/user/other' })
+    const groupPath = path.dirname(first.localMirror)
+    assert.equal(path.dirname(second.localMirror), groupPath)
+    const group = registry.rows.find((row) => row.path === groupPath)
+    assert.ok(group, 'the same server now has a parent Workspace')
+    assert.equal(group.title, 'code-server', 'the server folder uses the machine display name')
+    assert.equal(registry.rows.length, 3, 'two mirrors plus one server folder')
+
+    await host.api.ensureRemoteWorkspace({ remotePath: '/home/user/proj' })
+    assert.equal(registry.rows.length, 3, 're-opening a mirror never duplicates the group')
   })
 })

@@ -11,7 +11,7 @@ The command reads the installed `package.json` version, re-applies the complete 
 For an explicit version or an offline tarball:
 
 ```sh
-node <profile>/node_modules/dsh-remote-easy/lib/self-heal.js --version 2.0.1 --tarball /path/to/dsh-remote-easy-2.0.1.tgz
+node <profile>/node_modules/dsh-remote-easy/lib/self-heal.js --version 2.0.2 --tarball /path/to/dsh-remote-easy-2.0.2.tgz
 ```
 
 `--dir <package dir>` selects another installed package root. If `self-heal.js` or `update.js` itself is missing or damaged, reinstall with the package manager instead:
@@ -33,7 +33,7 @@ node <profile>/node_modules/dsh-remote-easy/lib/self-heal.js
 显式指定版本或使用离线 tarball：
 
 ```sh
-node <profile>/node_modules/dsh-remote-easy/lib/self-heal.js --version 2.0.1 --tarball /path/to/dsh-remote-easy-2.0.1.tgz
+node <profile>/node_modules/dsh-remote-easy/lib/self-heal.js --version 2.0.2 --tarball /path/to/dsh-remote-easy-2.0.2.tgz
 ```
 
 `--dir <package dir>` 可指定另一个安装根目录。如果 `self-heal.js` 或 `update.js` 本身也已缺失或损坏，请改用包管理器重装：

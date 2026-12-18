@@ -2,6 +2,13 @@
 
 All notable changes to **DSH Remote Easy** (fork of dsh-remote).
 
+## 2.0.2 — 2026-12-19
+### Merge remote directories by server in the Workspace Tree
+
+- When a server already has two or more registered remote workspaces, the plugin now creates a parent workspace for that server's mirror directory. DSH's **Group by → Workspace Tree** nests all its directories under the parent, titled with the saved machine name (or SSH alias/host fallback).
+- Only servers with at least two registered mirrors get a group, so a lone remote directory keeps its previous presentation. Existing parent workspaces are never renamed, and mirror cleanup/routing still ignores the parent (it has no mirror metadata).
+- Adding a second remote workspace on a server creates its group immediately; existing installations are backfilled on plugin load.
+
 ## 2.0.1 — 2026-12-19
 ### DSH 0.3.0-rc.4 support and DSH Remote Easy fork
 
