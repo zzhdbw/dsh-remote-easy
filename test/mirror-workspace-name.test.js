@@ -29,15 +29,21 @@ import { startFakeSsh } from './harness/fake-ssh.js'
  * uniqueness; records exactly what was created.
  */
 function fakeWorkspaceRegistry(seed = []) {
-  const rows = seed.map((row, i) => ({ workspaceId: `w-${i}`, ...row }))
+  const rows = seed.map((row, i) => ({
+    workspaceId: `w-${i}`, ...row,
+    async setTitle(title) { this.title = String(title) },
+  }))
   return {
     rows,
     creates: [],
-    list() { return rows.map((row) => ({ ...row })) },
+    list() { return [...rows] },
     async resolveByPath(p) { return rows.find((row) => row.path === p) },
     async create(path, title) {
       this.creates.push({ path, title })
-      const row = { workspaceId: `w-created-${this.creates.length}`, path, title }
+      const row = {
+        workspaceId: `w-created-${this.creates.length}`, path, title,
+        async setTitle(next) { this.title = String(next) },
+      }
       rows.push(row)
       return row
     },
@@ -73,6 +79,7 @@ test('/mirror pre-registers the workspace with a machine-qualified title', async
     const child = registry.creates.find((row) => row.path === r.json.localMirror)
     assert.ok(child, 'the record must point at the local mirror the core will adopt')
     assert.equal(child.title, 'code-server-proj', 'local `proj` and remote `proj` must not share a title')
+    assert.equal(registry.rows.find((row) => row.path === r.json.localMirror).title, 'proj', 'the server prefix is removed from the tree child title')
   })
 })
 
@@ -113,6 +120,7 @@ test('/mirror de-duplicates a title another workspace already owns', async () =>
     assert.equal(registry.creates.length, 2)
     const child = registry.creates.find((row) => row.path === r.json.localMirror)
     assert.equal(child.title, 'code-server-proj-2', 'duplicate titles must get a suffix')
+    assert.equal(registry.rows.find((row) => row.path === r.json.localMirror).title, 'proj-2', 'the generated prefix is removed while keeping the suffix')
   })
 })
 
@@ -135,6 +143,7 @@ test('a single remote directory is nested under its server folder for the Worksp
     const group = registry.rows.find((row) => row.path === groupPath)
     assert.ok(group, 'even one registered mirror gets its server folder')
     assert.equal(group.title, 'code-server', 'the server folder uses the machine display name')
+    assert.equal(registry.rows.find((row) => row.path === first.localMirror).title, 'proj')
     assert.equal(registry.rows.length, 2, 'one mirror plus one server folder')
 
     const second = await host.api.ensureRemoteWorkspace({ remotePath: '/home/user/other' })

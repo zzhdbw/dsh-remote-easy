@@ -11,6 +11,7 @@ import path from 'node:path'
 import {
   ensureServerWorkspaceGroups,
   serverWorkspaceGroupCandidates,
+  stripGeneratedServerPrefix,
 } from '../lib/workspace-groups.js'
 
 function seedMirror(root, serverDir, name, meta) {
@@ -21,17 +22,23 @@ function seedMirror(root, serverDir, name, meta) {
 }
 
 function fakeRegistry(rows = [], { pathlessList = false } = {}) {
-  const workspaces = rows.map((row, i) => ({ workspaceId: `w-${i}`, ...row }))
+  const workspaces = rows.map((row, i) => ({
+    workspaceId: `w-${i}`, ...row,
+    async setTitle(title) { this.title = String(title) },
+  }))
   return {
     workspaces,
     creates: [],
-    list: () => workspaces.map((w) => pathlessList ? { id: w.workspaceId, title: w.title } : { ...w }),
+    list: () => pathlessList ? workspaces.map((w) => ({ id: w.workspaceId, title: w.title })) : workspaces,
     async resolveByPath(target) {
       return workspaces.find((w) => w.path === target) || null
     },
     async create(workspacePath, title) {
       this.creates.push({ path: workspacePath, title })
-      const row = { workspaceId: `w-new-${this.creates.length}`, path: workspacePath, title }
+      const row = {
+        workspaceId: `w-new-${this.creates.length}`, path: workspacePath, title,
+        async setTitle(next) { this.title = String(next) },
+      }
       workspaces.push(row)
       return row
     },
@@ -61,6 +68,14 @@ test('serverWorkspaceGroupCandidates scans mirror folders and prefers the machin
   }
 })
 
+test('stripGeneratedServerPrefix shortens only the old auto-generated shape', () => {
+  assert.equal(stripGeneratedServerPrefix('DEV-haiguang-3450-4090-ASR-stream-SPK-PY-2', 'DEV-haiguang-3450-4090', '/home/zzh/code/ONLINE_SERVER/ASR-stream-SPK-PY'), 'ASR-stream-SPK-PY-2')
+  assert.equal(stripGeneratedServerPrefix('GPU-alpha', 'GPU', '/srv/alpha'), 'alpha', 'numeric duplicate suffixes stay')
+  assert.equal(stripGeneratedServerPrefix('GPU-alpha-2', 'GPU', '/srv/alpha'), 'alpha-2', 'duplicate suffix survives the trim')
+  assert.equal(stripGeneratedServerPrefix('My custom alpha', 'GPU', '/srv/alpha'), 'My custom alpha', 'user names are untouched')
+  assert.equal(stripGeneratedServerPrefix('GPU-notes', 'GPU', '/srv/alpha'), 'GPU-notes', 'a prefix-like custom name is not guessed at')
+})
+
 test('ensureServerWorkspaceGroups includes one-workspace servers and is idempotent', async () => {
   const root = mkdtempSync(path.join(tmpdir(), 'dsh-remote-groups-'))
   try {
@@ -88,6 +103,11 @@ test('ensureServerWorkspaceGroups includes one-workspace servers and is idempote
     assert.equal((await registry.resolveByPath(path.join(root, 'server-b'))).title, 'Solo', 'one registered mirror is enough for a server folder')
     assert.equal(await registry.resolveByPath(path.join(root, 'server-c')), null, 'unregistered mirrors do not create a group')
     assert.equal((await registry.resolveByPath(path.join(root, 'server-d'))).title, 'My custom server folder', 'an existing parent Workspace is never renamed')
+    assert.equal((await registry.resolveByPath(a1)).title, 'alpha', 'the server prefix is removed from the auto-generated child title')
+    assert.equal((await registry.resolveByPath(a2)).title, 'beta')
+    assert.equal((await registry.resolveByPath(b1)).title, 'only')
+    assert.equal((await registry.resolveByPath(d1)).title, 'Own-one', 'a custom child title is never changed')
+    assert.equal((await registry.resolveByPath(d2)).title, 'Own-two', 'a custom child title is never changed')
 
     const again = await ensureServerWorkspaceGroups({
       mirrorRoot: root,
@@ -96,6 +116,7 @@ test('ensureServerWorkspaceGroups includes one-workspace servers and is idempote
     })
     assert.deepEqual(again, [], 'a second startup pass creates nothing')
     assert.equal(registry.creates.length, 2)
+    assert.equal((await registry.resolveByPath(a1)).title, 'alpha', 'the title trim is idempotent')
   } finally {
     rmSync(root, { recursive: true, force: true })
   }

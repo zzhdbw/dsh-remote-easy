@@ -161,9 +161,12 @@ function fakeWorkspaceRegistry() {
     async resolveByPath(p) { return workspaces.find((w) => w.path === p) || null },
     list: () => workspaces.map((w) => ({ id: w.id, title: w.title })),
     async create(workspacePath, title) {
-      const w = { id: `w-${workspaces.length + 1}`, path: workspacePath, title }
+      const w = {
+        id: `w-${workspaces.length + 1}`, path: workspacePath, title,
+        async setTitle(next) { this.title = String(next) },
+      }
       workspaces.push(w)
-      return { id: w.id, title: w.title }
+      return w
     },
   }
 }
@@ -503,9 +506,9 @@ test('ensureRemoteWorkspace creates the local mirror + meta WITHOUT SSH, then li
     assert.equal(back.machine.host, '10.0.0.9')
 
     // Workspace ledger: host-qualified title, and no duplicate on re-ensure.
-    assert.deepEqual(res.workspace, { id: 'w-1', title: 'box-proj' })
+    assert.deepEqual(res.workspace, { id: 'w-1', title: 'proj' })
     assert.deepEqual(registry.workspaces.map((w) => [w.path, w.title]), [
-      [res.localMirror, 'box-proj'],
+      [res.localMirror, 'proj'],
       [path.dirname(res.localMirror), 'box'],
     ])
     const metaPath = path.join(res.localMirror, '.dsh-remote-meta.json')

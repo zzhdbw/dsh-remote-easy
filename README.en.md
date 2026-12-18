@@ -25,7 +25,7 @@ git clone https://github.com/zzhdbw/dsh-remote-easy.git
 dsh plugin --profile web add ./dsh-remote-easy
 ```
 
-You can also choose this local directory in **Plugins → Add plugin**, or download `dsh-remote-easy-2.0.3.tgz` from [Releases](https://github.com/zzhdbw/dsh-remote-easy/releases).
+You can also choose this local directory in **Plugins → Add plugin**, or download `dsh-remote-easy-2.0.4.tgz` from [Releases](https://github.com/zzhdbw/dsh-remote-easy/releases).
 
 This fork's `engines.dsh` explicitly includes **DSH 0.3.0-rc.4**. After installation or an upgrade, restart DSH and refresh the page. Check automatic-update status under Settings → Remote workspaces → Preferences.
 
@@ -38,6 +38,8 @@ A local-directory install uses `link:` mode and disables the plugin's built-in s
 3. **Develop remotely**: open workspace files or enter IDE mode to edit with syntax highlighting, search, run commands and collaborate with the agent. Files open ready to edit.
 
 When a server has at least one registered remote workspace, the plugin creates a parent workspace for that server. In DSH's **View options → Group by → Workspace Tree**, its directories are merged under the node named after the machine, even when the server currently has only one remote directory.
+
+The automatically generated machine prefix is also removed from child workspace titles (for example `DEV-haiguang-3450-4090-ASR-stream-SPK-PY-2` → `ASR-stream-SPK-PY-2`); manually renamed titles are left alone. DSH's tree nodes read the Workspace title directly, so the shorter title is used in other views too; when names collide, DSH's workspace picker disambiguates them with a path suffix.
 
 <img src="https://raw.githubusercontent.com/flymysql/dsh-remote/main/docs/shots/workspace-picker-browse.png" alt="Remote folder picker with fixed path and confirmation controls and a large directory list" width="720"/>
 

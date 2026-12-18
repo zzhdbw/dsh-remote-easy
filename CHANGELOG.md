@@ -2,6 +2,13 @@
 
 All notable changes to **DSH Remote Easy** (fork of dsh-remote).
 
+## 2.0.4 — 2026-12-19
+### Short child titles inside the server Workspace Tree
+
+- Server grouping now removes the automatically generated `<server>-` prefix from child workspace titles, including old duplicate suffixes. `DEV-haiguang-3450-4090-ASR-stream-SPK-PY-2` becomes `ASR-stream-SPK-PY-2` under its `DEV-haiguang-3450-4090` parent.
+- Only titles matching the exact old auto-generated `<server>-<remote basename>[-N]` shape are shortened; manually renamed workspaces are never touched. Existing titles are trimmed on load and new mirrors are trimmed when registered.
+- DSH tree nodes read the stored Workspace title, so this is not a tree-only visual alias: the short name is also used in other views and search. DSH's workspace picker disambiguates duplicate titles with a path suffix.
+
 ## 2.0.3 — 2026-12-19
 ### Include single-workspace servers in the Workspace Tree
 
