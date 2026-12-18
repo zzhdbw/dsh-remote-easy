@@ -29,6 +29,8 @@ You can also choose this local directory in **Plugins → Add plugin**, or downl
 
 This fork's `engines.dsh` explicitly includes **DSH 0.3.0-rc.4**. After installation or an upgrade, restart DSH and refresh the page. Check automatic-update status under Settings → Remote workspaces → Preferences.
 
+A local-directory install uses `link:` mode and disables the plugin's built-in self-update. To update this fork, run `git pull --ff-only` in the checkout, then reload the plugin in DSH or restart. Only a copy installed under the profile's `node_modules` (for example from the Release `.tgz`) can use built-in self-update.
+
 ## Start in 3 steps
 
 1. **Configure a host**: open Settings → Remote workspaces to edit SSH configuration or save credentials. Hosts already in `~/.ssh/config` are listed there — open the row's `…` menu and choose **Edit** to save it as a machine and fill in its login password (the entry is the same `…` menu before and after saving). Opening settings only reads local configuration and never logs in to any host. To check a host, click **Test connection** on that row (or test from its edit form); each click probes only that host.
@@ -116,11 +118,11 @@ Tool cards show applied changes, actual exit codes and build output, with compil
 
 ## Documentation and community
 
-[Full tool and configuration reference](https://github.com/flymysql/dsh-remote/blob/main/docs/reference.en.md) · [Troubleshooting](https://github.com/flymysql/dsh-remote/blob/main/docs/troubleshooting.md) · [Self-update recovery](https://github.com/flymysql/dsh-remote/blob/main/docs/self-heal.md) · [Upgrade guide](https://github.com/flymysql/dsh-remote/blob/main/docs/migration-1.0.md) · [Changelog](https://github.com/flymysql/dsh-remote/blob/main/CHANGELOG.md)
+[Full tool and configuration reference](./docs/reference.en.md) · [Troubleshooting](./docs/troubleshooting.md) · [Self-update recovery](./docs/self-heal.md) · [Upgrade guide](./docs/migration-1.0.md) · [Changelog](./CHANGELOG.md)
 
-[Homepage](https://flymysql.github.io/dsh-remote/) · [Discussions](https://github.com/flymysql/dsh-remote/discussions) · [Report an issue](https://github.com/flymysql/dsh-remote/issues) · [Contributing](https://github.com/flymysql/dsh-remote/blob/main/CONTRIBUTING.md) · [Contributors and credits](#contributors-and-credits)
+[Report an issue](https://github.com/zzhdbw/dsh-remote-easy/issues) · [Contributing](./CONTRIBUTING.md) · [Contributors and credits](#contributors-and-credits)
 
-Maintained by [@flymysql](https://github.com/flymysql) and the community · [MIT](https://github.com/flymysql/dsh-remote/blob/main/LICENSE)
+The original [dsh-remote](https://github.com/flymysql/dsh-remote) is maintained by [@flymysql](https://github.com/flymysql) and its community; this fork is maintained by [@zzhdbw](https://github.com/zzhdbw) · [MIT](./LICENSE)
 
 ### Contributors and credits
 

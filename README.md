@@ -29,6 +29,8 @@ dsh plugin --profile web add ./dsh-remote-easy
 
 本分支的 `engines.dsh` 明确包含 **DSH 0.3.0-rc.4**。安装或升级后，重启 DSH 并刷新页面。自动更新状态在设置 → 远程工作区 → 插件偏好中查看。
 
+本地目录安装采用 `link:` 模式，插件自更新会被禁用。更新本分支时，在仓库中运行 `git pull --ff-only`，然后在 DSH 中重新加载插件或重启。只有安装到 profile 的 `node_modules` 副本（例如 Release 的 `.tgz` 安装包）才能使用内置自更新。
+
 ## 3 步开始
 
 1. **配置主机**：设置 → 远程工作区，编辑 SSH 配置或保存主机凭据；直接写在 `~/.ssh/config` 里的 Host 会出现在主机列表中，点该行的「…」菜单 →「编辑」即可保存成机器并填写登录密码（保存前后入口都是同一个「…」菜单）。打开设置页只读取本地配置，不会登录任何主机；需要检查某台主机时点击该行的「检测连接」（或在编辑表单中测试连接），每次点击只探测这一台。
@@ -116,11 +118,11 @@ dsh plugin --profile web add ./dsh-remote-easy
 
 ## 文档与社区
 
-[完整工具与配置参考](https://github.com/flymysql/dsh-remote/blob/main/docs/reference.zh.md) · [排障](https://github.com/flymysql/dsh-remote/blob/main/docs/troubleshooting.md) · [自更新修复](https://github.com/flymysql/dsh-remote/blob/main/docs/self-heal.md) · [升级指南](https://github.com/flymysql/dsh-remote/blob/main/docs/migration-1.0.md) · [更新记录](https://github.com/flymysql/dsh-remote/blob/main/CHANGELOG.md)
+[完整工具与配置参考](./docs/reference.zh.md) · [排障](./docs/troubleshooting.md) · [自更新修复](./docs/self-heal.md) · [升级指南](./docs/migration-1.0.md) · [更新记录](./CHANGELOG.md)
 
-[主页](https://flymysql.github.io/dsh-remote/) · [讨论区](https://github.com/flymysql/dsh-remote/discussions) · [反馈问题](https://github.com/flymysql/dsh-remote/issues) · [贡献指南](https://github.com/flymysql/dsh-remote/blob/main/CONTRIBUTING.md) · [贡献者与致谢](#贡献者与致谢)
+[反馈问题](https://github.com/zzhdbw/dsh-remote-easy/issues) · [贡献指南](./CONTRIBUTING.md) · [贡献者与致谢](#贡献者与致谢)
 
-由 [@flymysql](https://github.com/flymysql) 与社区共同维护 · [MIT](https://github.com/flymysql/dsh-remote/blob/main/LICENSE)
+原项目 [dsh-remote](https://github.com/flymysql/dsh-remote) 由 [@flymysql](https://github.com/flymysql) 与社区共同维护；本分支由 [@zzhdbw](https://github.com/zzhdbw) 维护 · [MIT](./LICENSE)
 
 ### 贡献者与致谢
 

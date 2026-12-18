@@ -4,9 +4,9 @@
 
 | 需要什么 | 去哪里 | 建议提供 |
 | --- | --- | --- |
-| 配置、用法或工作流交流 | [Discussions](https://github.com/flymysql/dsh-remote/discussions) | 目标、DSH/插件版本、本机与远端系统 |
-| 可复现的缺陷 | [Bug 报告](https://github.com/flymysql/dsh-remote/issues/new?template=bug.yml) | 最小步骤、期望与实际结果、脱敏日志 |
-| 功能建议 | [Feature request](https://github.com/flymysql/dsh-remote/issues/new?template=feature.yml) | 实际问题、当前绕路方法、预期行为 |
+| 配置、用法或工作流交流 | [Discussions](https://github.com/zzhdbw/dsh-remote-easy/discussions) | 目标、DSH/插件版本、本机与远端系统 |
+| 可复现的缺陷 | [Bug 报告](https://github.com/zzhdbw/dsh-remote-easy/issues/new?template=bug.yml) | 最小步骤、期望与实际结果、脱敏日志 |
+| 功能建议 | [Feature request](https://github.com/zzhdbw/dsh-remote-easy/issues/new?template=feature.yml) | 实际问题、当前绕路方法、预期行为 |
 | 漏洞或凭据泄露 | [私密报告方式](SECURITY.md#reporting-a-vulnerability) | 请勿发布到公开 Issue |
 | 修复、测试或文档贡献 | [贡献指南](CONTRIBUTING.md) | 小而完整的变更与验证依据 |
 
