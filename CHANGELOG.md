@@ -2,6 +2,12 @@
 
 All notable changes to **DSH Remote Easy** (fork of dsh-remote).
 
+## 2.0.3 — 2026-12-19
+### Include single-workspace servers in the Workspace Tree
+
+- A server now gets its parent Workspace as soon as it has one registered remote workspace, not only when it has two or more. A server with only one directory is also shown under its machine-named node in DSH's **Group by → Workspace Tree** view.
+- Unregistered mirrors alone still do not create a group. Existing parent workspaces remain untouched and the backfill is idempotent.
+
 ## 2.0.2 — 2026-12-19
 ### Merge remote directories by server in the Workspace Tree
 

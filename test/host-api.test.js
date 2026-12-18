@@ -504,20 +504,23 @@ test('ensureRemoteWorkspace creates the local mirror + meta WITHOUT SSH, then li
 
     // Workspace ledger: host-qualified title, and no duplicate on re-ensure.
     assert.deepEqual(res.workspace, { id: 'w-1', title: 'box-proj' })
-    assert.deepEqual(registry.workspaces.map((w) => [w.path, w.title]), [[res.localMirror, 'box-proj']])
+    assert.deepEqual(registry.workspaces.map((w) => [w.path, w.title]), [
+      [res.localMirror, 'box-proj'],
+      [path.dirname(res.localMirror), 'box'],
+    ])
     const metaPath = path.join(res.localMirror, '.dsh-remote-meta.json')
     const existingMeta = JSON.stringify({ ...meta, createdAt: '2026-01-01T00:00:00Z' })
     writeFileSync(metaPath, existingMeta)
     const reopened = await api.ensureRemoteWorkspace({ remotePath: '/srv/./proj/' })
     assert.equal(reopened.localMirror, res.localMirror)
     assert.equal(readFileSync(metaPath, 'utf8'), existingMeta)
-    assert.equal(registry.workspaces.length, 1, 'an existing mirror/workspace must be reused, not duplicated')
+    assert.equal(registry.workspaces.length, 2, 'an existing mirror/workspace and its server folder must be reused, not duplicated')
 
     // register:false creates the mirror but leaves the ledger alone.
     const other = await api.ensureRemoteWorkspace({ remotePath: '/srv/other', register: false })
     assert.equal('workspace' in other, false)
     assert.ok(existsSync(other.localMirror))
-    assert.equal(registry.workspaces.length, 1)
+    assert.equal(registry.workspaces.length, 2)
 
     const projects = await api.listRemoteProjects()
     assert.equal(projects.length, 2)
@@ -958,6 +961,6 @@ test('real plugin: deleteRemoteWorkspace drops the mirror, registration and rece
     assert.equal(existsSync(mirror), false)
     assert.equal(existsSync(sessionDir), false)
     assert.equal(host.readMachines()[0].recentWorkspaces.includes('/srv/del'), false)
-    assert.equal(registry.workspaces.length, 0)
+    assert.equal(registry.workspaces.length, 1, 'only the mirror registration is removed; the server folder stays')
   } finally { await host.dispose() }
 })

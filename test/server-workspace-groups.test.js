@@ -2,7 +2,7 @@
 // mirrors live below <mirror-root>/<server>/<folder>, so a registered parent
 // Workspace for the server directory is what merges the same server's folders
 // into one tree group. These tests cover discovery, title selection, the
-// "two or more directories" threshold, idempotence and isolation.
+// "at least one registered directory" threshold, idempotence and isolation.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -61,7 +61,7 @@ test('serverWorkspaceGroupCandidates scans mirror folders and prefers the machin
   }
 })
 
-test('ensureServerWorkspaceGroups groups only servers with two registered mirrors and is idempotent', async () => {
+test('ensureServerWorkspaceGroups includes one-workspace servers and is idempotent', async () => {
   const root = mkdtempSync(path.join(tmpdir(), 'dsh-remote-groups-'))
   try {
     const a1 = seedMirror(root, 'server-a', 'alpha', meta('10.0.0.1', '/srv/alpha'))
@@ -83,9 +83,9 @@ test('ensureServerWorkspaceGroups groups only servers with two registered mirror
       registry,
       titleForMeta: (m) => ({ '10.0.0.1': 'GPU', '10.0.0.2': 'Solo', '10.0.0.4': 'Already' })[m.host] || '',
     })
-    assert.deepEqual(created.map((row) => path.basename(row.path)), ['server-a'])
-    assert.equal(created[0].title, 'GPU-2', 'a colliding title gets the normal numeric suffix')
-    assert.equal(await registry.resolveByPath(path.join(root, 'server-b')), null, 'one mirror does not create an empty group')
+    assert.deepEqual(created.map((row) => path.basename(row.path)).sort(), ['server-a', 'server-b'])
+    assert.equal(created.find((row) => path.basename(row.path) === 'server-a').title, 'GPU-2', 'a colliding title gets the normal numeric suffix')
+    assert.equal((await registry.resolveByPath(path.join(root, 'server-b'))).title, 'Solo', 'one registered mirror is enough for a server folder')
     assert.equal(await registry.resolveByPath(path.join(root, 'server-c')), null, 'unregistered mirrors do not create a group')
     assert.equal((await registry.resolveByPath(path.join(root, 'server-d'))).title, 'My custom server folder', 'an existing parent Workspace is never renamed')
 
@@ -95,7 +95,7 @@ test('ensureServerWorkspaceGroups groups only servers with two registered mirror
       titleForMeta: () => 'GPU',
     })
     assert.deepEqual(again, [], 'a second startup pass creates nothing')
-    assert.equal(registry.creates.length, 1)
+    assert.equal(registry.creates.length, 2)
   } finally {
     rmSync(root, { recursive: true, force: true })
   }

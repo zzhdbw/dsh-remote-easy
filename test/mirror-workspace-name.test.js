@@ -69,9 +69,10 @@ test('/mirror pre-registers the workspace with a machine-qualified title', async
     assert.equal(r.status, 200, r.raw)
     assert.equal(r.json.ok, true)
 
-    assert.equal(registry.creates.length, 1, 'the picker path must create exactly one Workspace record')
-    assert.equal(registry.creates[0].path, r.json.localMirror, 'the record must point at the local mirror the core will adopt')
-    assert.equal(registry.creates[0].title, 'code-server-proj', 'local `proj` and remote `proj` must not share a title')
+    assert.equal(registry.creates.length, 2, 'the picker path creates the mirror workspace and its server folder')
+    const child = registry.creates.find((row) => row.path === r.json.localMirror)
+    assert.ok(child, 'the record must point at the local mirror the core will adopt')
+    assert.equal(child.title, 'code-server-proj', 'local `proj` and remote `proj` must not share a title')
   })
 })
 
@@ -80,14 +81,14 @@ test('/mirror never renames a workspace that already exists', async () => {
   await withRemote(registry, async ({ host, rec }) => {
     const body = { path: '/home/user/proj', machineId: rec.id }
     await host.call('/dsh-remote/mirror', { body })
-    assert.equal(registry.creates.length, 1)
+    assert.equal(registry.creates.length, 2)
 
     // The user renames the workspace in the sidebar, then reopens the same
     // folder from the picker: the second commit must keep the chosen name.
     registry.rows[0].title = 'my-own-name'
     const again = await host.call('/dsh-remote/mirror', { body })
     assert.equal(again.json.ok, true)
-    assert.equal(registry.creates.length, 1, 'an existing workspace must not be re-created')
+    assert.equal(registry.creates.length, 2, 'an existing workspace must not be re-created')
     assert.equal(registry.rows[0].title, 'my-own-name', 'a user rename must survive a re-pick')
   })
 })
@@ -109,8 +110,9 @@ test('/mirror de-duplicates a title another workspace already owns', async () =>
   await withRemote(registry, async ({ host, rec }) => {
     const r = await host.call('/dsh-remote/mirror', { body: { path: '/home/user/proj', machineId: rec.id } })
     assert.equal(r.json.ok, true)
-    assert.equal(registry.creates.length, 1)
-    assert.equal(registry.creates[0].title, 'code-server-proj-2', 'duplicate titles must get a suffix')
+    assert.equal(registry.creates.length, 2)
+    const child = registry.creates.find((row) => row.path === r.json.localMirror)
+    assert.equal(child.title, 'code-server-proj-2', 'duplicate titles must get a suffix')
   })
 })
 
@@ -125,18 +127,18 @@ test('a failing workspace registry never fails the mirror', async () => {
   })
 })
 
-test('adding a second remote directory creates the server folder for the Workspace Tree', async () => {
+test('a single remote directory is nested under its server folder for the Workspace Tree', async () => {
   const registry = fakeWorkspaceRegistry()
   await withRemote(registry, async ({ host }) => {
     const first = await host.api.ensureRemoteWorkspace({ remotePath: '/home/user/proj' })
-    assert.equal(registry.rows.length, 1, 'a lone directory is not wrapped in a group')
+    const groupPath = path.dirname(first.localMirror)
+    const group = registry.rows.find((row) => row.path === groupPath)
+    assert.ok(group, 'even one registered mirror gets its server folder')
+    assert.equal(group.title, 'code-server', 'the server folder uses the machine display name')
+    assert.equal(registry.rows.length, 2, 'one mirror plus one server folder')
 
     const second = await host.api.ensureRemoteWorkspace({ remotePath: '/home/user/other' })
-    const groupPath = path.dirname(first.localMirror)
     assert.equal(path.dirname(second.localMirror), groupPath)
-    const group = registry.rows.find((row) => row.path === groupPath)
-    assert.ok(group, 'the same server now has a parent Workspace')
-    assert.equal(group.title, 'code-server', 'the server folder uses the machine display name')
     assert.equal(registry.rows.length, 3, 'two mirrors plus one server folder')
 
     await host.api.ensureRemoteWorkspace({ remotePath: '/home/user/proj' })
