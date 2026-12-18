@@ -5,7 +5,7 @@ name: Release
 # CHANGELOG section (mechanically, so Release and CHANGELOG cannot drift).
 #
 # One-time setup: repo secret NPM_TOKEN = a Granular Access Token with
-# Bypass-2FA and publish permission on dsh-remote (npm 2026 policy).
+# Bypass-2FA and publish permission on dsh-remote-easy (npm 2026 policy).
 #
 # Why tag-triggered and not "version changed on main": the tag IS the release
 # decision. A mismatch guard below refuses to publish when the tag and
@@ -107,10 +107,10 @@ jobs:
         id: pub
         run: |
           VER="${GITHUB_REF_NAME#v}"
-          CODE=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/dsh-remote/${VER}?release=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}")
+          CODE=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/dsh-remote-easy/${VER}?release=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}")
           if [ "$CODE" = 200 ]; then
             echo "already=true" >> "$GITHUB_OUTPUT"
-            echo "dsh-remote@${VER} is already on npm — the publish step will skip"
+            echo "dsh-remote-easy@${VER} is already on npm — the publish step will skip"
           else
             echo "already=false" >> "$GITHUB_OUTPUT"
           fi
@@ -121,7 +121,7 @@ jobs:
         if: steps.pub.outputs.already != 'true'
         run: |
           if [ -z "${NODE_AUTH_TOKEN}" ]; then
-            echo "::error::repo secret NPM_TOKEN is not set — see PUBLISH.md §0 (Granular Access Token, Bypass-2FA, publish on dsh-remote)"
+            echo "::error::repo secret NPM_TOKEN is not set — see PUBLISH.md §0 (Granular Access Token, Bypass-2FA, publish on dsh-remote-easy)"
             exit 1
           fi
         env:
@@ -149,7 +149,7 @@ jobs:
 
       - name: Upload the verified installation archive and checksum
         run: |
-          ARCHIVE="$RUNNER_TEMP/candidate/dsh-remote-${GITHUB_REF_NAME#v}.tgz"
+          ARCHIVE="$RUNNER_TEMP/candidate/dsh-remote-easy-${GITHUB_REF_NAME#v}.tgz"
           (cd "$(dirname "$ARCHIVE")" && sha256sum "$(basename "$ARCHIVE")" > "$(basename "$ARCHIVE").sha256")
           EXISTING=$(gh release view "${GITHUB_REF_NAME}" --json assets --jq '.assets[].name')
           for FILE in "$ARCHIVE" "$ARCHIVE.sha256"; do
@@ -170,7 +170,7 @@ jobs:
         run: |
           export VER="${GITHUB_REF_NAME#v}"
           for i in $(seq 1 60); do
-            CODE=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/dsh-remote/-/dsh-remote-${VER}.tgz?release=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-$i")
+            CODE=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/dsh-remote-easy/-/dsh-remote-easy-${VER}.tgz?release=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-$i")
             [ "$CODE" = 200 ] && break
             echo "tarball not on CDN yet (HTTP $CODE), waiting 10s ($i/60)"
             sleep 10
@@ -184,9 +184,9 @@ jobs:
           # metadata propagation cannot paint a successful release red.
           OK=0
           for i in $(seq 1 30); do
-            if npm install "dsh-remote@${VER}" --prefer-online >/dev/null 2>&1; then OK=1; break; fi
+            if npm install "dsh-remote-easy@${VER}" --prefer-online >/dev/null 2>&1; then OK=1; break; fi
             echo "registry metadata not propagated yet (ETARGET/E404), waiting 10s ($i/30)"
             sleep 10
           done
-          [ "$OK" = 1 ] || { echo "npm install dsh-remote@${VER} still failing after 5min"; exit 1; }
-          node -e "const p=require('dsh-remote/package.json'); if(p.version!==process.env.VER){process.exit(1)}; console.log('installed', p.version)"
+          [ "$OK" = 1 ] || { echo "npm install dsh-remote-easy@${VER} still failing after 5min"; exit 1; }
+          node -e "const p=require('dsh-remote-easy/package.json'); if(p.version!==process.env.VER){process.exit(1)}; console.log('installed', p.version)"

@@ -75,7 +75,7 @@ function makeFetch({ version, tarball, integrity }) {
     if (String(url).endsWith('/latest')) {
       return { ok: true, status: 200, json: async () => ({ version }) }
     }
-    if (/\/dsh-remote\/[^/]+$/.test(String(url))) {
+    if (/\/dsh-remote-easy\/[^/]+$/.test(String(url))) {
       const sri = integrity === undefined
         ? 'sha512-' + createHash('sha512').update(tarball).digest('base64')
         : integrity
@@ -255,7 +255,7 @@ test('applyUpdate surfaces a failed download as update failed', async () => {
       () => applyUpdate('0.2.0', {
         dir,
         fetchImpl: async (url) => {
-          if (/\/dsh-remote\/[^/]+$/.test(String(url))) {
+          if (/\/dsh-remote-easy\/[^/]+$/.test(String(url))) {
             return { ok: true, status: 200, json: async () => ({ dist: { integrity: 'sha512-' + createHash('sha512').update(tarball).digest('base64') } }) }
           }
           return { ok: false, status: 500 }
@@ -853,13 +853,13 @@ test('applyUpdate fails closed when the registry metadata has no usable dist.int
 
 // Registry outages must not strand a client that can reach official releases.
 function githubRelease(version, tarball, patch = {}) {
-  return { tag_name: 'v' + version, draft: false, prerelease: false, assets: [{ name: 'dsh-remote-' + version + '.tgz', state: 'uploaded', size: tarball.length, digest: 'sha256:' + createHash('sha256').update(tarball).digest('hex') }], ...patch }
+  return { tag_name: 'v' + version, draft: false, prerelease: false, assets: [{ name: 'dsh-remote-easy-' + version + '.tgz', state: 'uploaded', size: tarball.length, digest: 'sha256:' + createHash('sha256').update(tarball).digest('hex') }], ...patch }
 }
 test('latest-version check falls back to a verified stable GitHub release when npm is unreachable', async () => {
   const tarball = makeTarball(NEW_FILES)
   const result = await fetchLatestVersion(100, { fetchImpl: async url => {
     if (String(url).includes('registry.npmjs.org')) throw Object.assign(new Error('fetch failed'), { cause: { code: 'ENOTFOUND' } })
-    assert.match(String(url), /^https:\/\/api.github.com\/repos\/flymysql\/dsh-remote\/releases\/latest$/)
+    assert.match(String(url), /^https:\/\/api.github.com\/repos\/zzhdbw\/dsh-remote-easy\/releases\/latest$/)
     return { ok: true, json: async () => githubRelease('0.2.0', tarball) }
   } })
   assert.deepEqual(result, { version: '0.2.0', source: 'github' })
@@ -880,7 +880,7 @@ test('an npm outage during apply uses the exact GitHub tag and verifies its asse
       urls.push(String(url))
       if (String(url).includes('registry.npmjs.org')) throw new Error('registry unavailable')
       if (String(url).includes('api.github.com')) { assert.match(String(url), /tags\/v0.2.0$/); return { ok: true, json: async () => githubRelease('0.2.0', tarball) } }
-      assert.equal(String(url), 'https://github.com/flymysql/dsh-remote/releases/download/v0.2.0/dsh-remote-0.2.0.tgz')
+      assert.equal(String(url), 'https://github.com/zzhdbw/dsh-remote-easy/releases/download/v0.2.0/dsh-remote-easy-0.2.0.tgz')
       return { ok: true, arrayBuffer: async () => tarball }
     } })
     assert.equal(JSON.parse(readFileSync(path.join(dir, 'package.json'))).version, '0.2.0')

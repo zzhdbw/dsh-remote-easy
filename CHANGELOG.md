@@ -1,6 +1,13 @@
 # Changelog
 
-All notable changes to **dsh-remote**.
+All notable changes to **DSH Remote Easy** (fork of dsh-remote).
+
+## 2.0.1 — 2026-12-19
+### DSH 0.3.0-rc.4 support and DSH Remote Easy fork
+
+- Forked from [flymysql/dsh-remote](https://github.com/flymysql/dsh-remote) at 2.0.0, following upstream's manifest-only support for DSH 0.3.0-rc.4 in `engines.dsh`, `dsh.engines.dsh` and all DSH peer ranges.
+- Renamed the package, bundle row and plugin/client identifiers to `dsh-remote-easy`. UI titles, repository links and update checks now point to this fork.
+- Kept the established `/dsh-remote/*` HTTP routes, `dsh-resource://dsh-remote/...` URIs and `.dsh-remote-*` on-disk names so existing SSH settings, mirrors and workspaces remain usable.
 
 ## 2.0.0 — 2026-12-17
 ### 通过 AI 工作记录回看远程开发过程

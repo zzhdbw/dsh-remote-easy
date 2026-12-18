@@ -141,13 +141,14 @@ test('the DSH compatibility section is present in both', () => {
   assert.match(referenceEn, /0\.8\.29/)
 })
 
-test('Web install commands request the current major so pnpm cannot fall back to 1.x (#453)', () => {
-  const { version } = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'))
-  const command = `dsh plugin --profile web add dsh-remote@${version.split('.')[0]}`
+test('Web install commands point at the local DSH Remote Easy checkout', () => {
+  const command = 'dsh plugin --profile web add ./dsh-remote-easy'
+  const allowedExamples = new Set([command, 'dsh plugin --profile web add /path/to/dsh-remote-easy'])
   for (const [file, doc] of Object.entries({ zh, en, referenceZh, referenceEn })) {
-    const examples = doc.match(/\bdsh plugin --profile web add dsh-remote.*$/gm)
+    const examples = doc.match(/\bdsh plugin --profile web add .*$/gm)
     assert.ok(examples, `${file} must include a Web install command`)
-    for (const example of examples) assert.equal(example, command, file)
+    for (const example of examples) assert.ok(allowedExamples.has(example), `${file}: unexpected install command: ${example}`)
+    assert.ok(examples.includes(command), `${file} must show the local-checkout install command`)
   }
   const site = readFileSync(path.join(root, 'docs/index.html'), 'utf8')
   assert.equal(site.match(/<code id="install-code">([^<]+)<\/code>/)?.[1], command)
@@ -213,12 +214,12 @@ test('overview and migrated reference links resolve to repository files and head
 })
 
 
-test('the overview retains the original project badges, community links and contributor wall', () => {
+test('the overview and reference retain the fork project badges and contributor wall', () => {
   const badges = text => [...text.matchAll(/https:\/\/img\.shields\.io\/[^)\s]+/g)].map(match => match[0]).sort()
   const avatars = text => [...text.matchAll(/src="https:\/\/avatars\.githubusercontent\.com\/[^"]+"[^>]*alt="([^"]+)"/g)].map(match => match[1]).sort()
   for (const [overview, reference] of [[zh, referenceZh], [en, referenceEn]]) {
     assert.deepEqual(badges(overview), badges(reference), 'version, download, license and topic badges must remain visible')
     assert.deepEqual(avatars(overview), avatars(reference), 'the existing contributor wall must remain on the overview')
-    for (const link of ['https://flymysql.github.io/dsh-remote/stats/', 'https://gitpull.cn', 'https://github.com/topics/dsh-plugin']) assert.ok(overview.includes(link))
+    for (const link of ['https://github.com/zzhdbw/dsh-remote-easy/releases', 'https://github.com/zzhdbw/dsh-remote-easy', 'https://github.com/topics/dsh-plugin']) assert.ok(overview.includes(link))
   }
 })

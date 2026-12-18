@@ -1,26 +1,24 @@
 [返回首页](../README.md) · [English reference](./reference.en.md)
 
-# dsh-remote 详细参考
+# DSH Remote Easy 详细参考
 
 工具、配置、远程界面、TUI、排障与贡献者资料保留在本页。日常操作请先看[首页](../README.md)。
 
 [工具与功能](#功能) · [配置](#配置) · [排障](#常见问题--排查) · [兼容性](#dsh-版本兼容性)
 
-[English](https://github.com/flymysql/dsh-remote/blob/main/README.en.md) · **中文**
+[English](./reference.en.md) · **中文**
 
 ---
 
-# dsh-remote
+# DSH Remote Easy
 
-[![npm version](https://img.shields.io/npm/v/dsh-remote)](https://www.npmjs.com/package/dsh-remote)
-[![downloads](https://img.shields.io/npm/dw/dsh-remote)](https://www.npmjs.com/package/dsh-remote)
-[![downloads](https://img.shields.io/npm/dm/dsh-remote)](https://www.npmjs.com/package/dsh-remote)
-[![license](https://img.shields.io/github/license/flymysql/dsh-remote)](https://github.com/flymysql/dsh-remote/blob/main/LICENSE)
+[![GitHub release](https://img.shields.io/github/v/release/zzhdbw/dsh-remote-easy)](https://github.com/zzhdbw/dsh-remote-easy/releases)
+[![license](https://img.shields.io/github/license/zzhdbw/dsh-remote-easy)](https://github.com/zzhdbw/dsh-remote-easy/blob/main/LICENSE)
 [![dsh-plugin](https://img.shields.io/badge/topic-dsh--plugin-7a3ef3)](https://github.com/topics/dsh-plugin)
 
-由 [@flymysql](https://github.com/flymysql) 维护 · [主页](https://flymysql.github.io/dsh-remote/) · [用量统计](https://flymysql.github.io/dsh-remote/stats/) · [博客](https://gitpull.cn) · [讨论区](https://github.com/flymysql/dsh-remote/discussions) · [Issue](https://github.com/flymysql/dsh-remote/issues) · [English](https://github.com/flymysql/dsh-remote/blob/main/README.en.md)
+**DSH Remote Easy**（包名 `dsh-remote-easy`）是 [flymysql/dsh-remote](https://github.com/flymysql/dsh-remote) 的兼容性分支，由 [@zzhdbw](https://github.com/zzhdbw) 维护；原项目由 [@flymysql](https://github.com/flymysql) 与社区共同维护。本分支基于 2.0.0 并支持当前 **DSH 0.3.0-rc.4**，保留原有功能与配置。HTTP 路由、资源 URI 和 `.dsh-remote-*` 数据文件保留旧前缀以兼容已有数据。
 
-![dsh-remote —— 把任意 SSH 机器变成真正的 DSH 工作区](https://raw.githubusercontent.com/flymysql/dsh-remote/main/docs/cover.png)
+![DSH Remote Easy —— 把任意 SSH 机器变成真正的 DSH 工作区](https://raw.githubusercontent.com/flymysql/dsh-remote/main/docs/cover.png)
 
 **为 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）打造的远程工作助手。**
 
@@ -124,12 +122,12 @@ DSH 0.2.0-rc.2 的 PTC 子调用不保存展示元数据，编辑卡仅显示请
 
 ### DSH 版本兼容性
 
-**DSH 0.3.0-rc.3 提示 1.6.11 不兼容（[#453](https://github.com/flymysql/dsh-remote/issues/453)）**。pnpm 默认有 [24 小时的发布等待期](https://pnpm.io/settings/dependency-resolution#minimumreleaseage)。在此期间，只填包名或加 `@latest` 都可能选到旧版。用 `dsh-remote@2` 将范围限定在 2.x，或在「添加插件」的「包名或地址」中指定 `dsh-remote@2.0.0`。`dsh-remote@1.6.12` 也支持 rc.3，但默认开启的插件自动更新可能将其升级到 2.x。若环境严格执行等待期，请等所选版本满足要求后重试，无需关闭兼容性检查。
+**DSH 0.3.0-rc.4 支持**：请安装本分支 `dsh-remote-easy`。它的 `engines.dsh` 和 DSH peer 范围都包含 `0.3.0-rc.4`。上游 npm 上的 `dsh-remote@2.0.0` 只声明到 `0.3.0-rc.3`，会被 DSH 0.3.0-rc.4 以 `incompatible-version` 拒绝加载（[#453](https://github.com/flymysql/dsh-remote/issues/453)）。
 
 本插件支持下文列出的 0.1 和 0.2 版本，以及 `0.3.0-rc.1`、`0.3.0-rc.2`、`0.3.0-rc.3` 和 `0.3.0-rc.4`。DSH 在加载前检查版本要求。版本不匹配时会跳过整个插件，设置面板和 `rw_*` 工具都不会出现。日志中会出现类似提示。
 
 ```
-dsh: skipping profile bundle "dsh-remote": Error: Plugin dsh-remote@… is incompatible …
+dsh: skipping profile bundle "dsh-remote-easy": Error: Plugin dsh-remote-easy@… is incompatible …
 ```
 
 caret 在 `0.x` 上会锁死小版本线（`^0.1.x` 容不下 `0.2.x`，反之亦然），所以自 **0.8.29** 起改为跨线区间。当前旧版本上界为 `<0.2.3-0`，并单独精确支持已验证的 `0.2.3-alpha.4`、`0.3.0-rc.1`、`0.3.0-rc.2`、`0.3.0-rc.3` 和 `0.3.0-rc.4`，不向未验证的后续 alpha/rc 作承诺。这些版本的 loader 优先读取顶层 `engines.dsh`，普通 npm peer 解析则使用默认 semver 规则；两者都已覆盖。**低于 0.8.29 请在升级 DSH 前先升级本插件**。
@@ -154,17 +152,18 @@ caret 在 `0.x` 上会锁死小版本线（`^0.1.x` 容不下 `0.2.x`，反之�
 
 已验证 Host 启动、IPC 请求、真实 SSH 的只读连接/列目录/读文件，以及双机会话路由（侧栏 `/ls` `/read` `/write` `/fs` 带 `sessionId` 时按会话选机）。原生文件 tab 的完整 GUI、失败/取消交互、非 macOS 宿主仍属实验性。Desktop 安装器可能需为 `ssh2` / `cpu-features` 可选构建脚本配置策略。
 
-### 已发布的 Web bundle
+### 从源码安装的 Web bundle
 
 ```bash
-dsh plugin --profile web add dsh-remote@2
+git clone https://github.com/zzhdbw/dsh-remote-easy.git
+dsh plugin --profile web add ./dsh-remote-easy
 ```
 
 插件只安装并挂载自身。DSH Web 的原生侧栏支持远程文件浏览、编辑和终端；[dsh-better-sidebar](https://www.npmjs.com/package/dsh-better-sidebar) 为可选集成，无需安装即可使用工作区与 Agent 工具。
 
 > **从 0.7.2–0.8.17 升级：** 内嵌侧边栏会消失，旧 profile 里 `id: dsh-remote-sidebar` 的覆盖可以删除。
 
-（或 `npm install dsh-remote`，再在 `cordis.patch.yml` 加 `- id: dsh-remote / name: dsh-remote`。）
+（也可以在 `cordis.patch.yml` 里手动加入 `- id: dsh-remote-easy / name: dsh-remote-easy`。）
 
 ## 快速上手
 
@@ -230,8 +229,8 @@ dsh plugin --profile web add dsh-remote@2
 
 ```bash
 # 已装好 dsh-tui 的机器只需这一条；本地开发可直接给绝对路径
-dsh plugin --profile dsh-tui add dsh-remote
-# 或：dsh plugin --profile dsh-tui add /path/to/dsh-remote
+dsh plugin --profile dsh-tui add ./dsh-remote-easy
+# 或：dsh plugin --profile dsh-tui add /path/to/dsh-remote-easy
 ```
 
 装完重启 dsh-tui 生效。装好之后你会得到：
@@ -249,8 +248,8 @@ Web profile 不受影响：TUI 层在缺少终端接缝时静默关闭。按键�
 
 ```yaml
 # 示例：请换成你自己的机器
-- id: dsh-remote
-  name: dsh-remote
+- id: dsh-remote-easy
+  name: dsh-remote-easy
   config:
     host: 203.0.113.10   # 或你的真实主机 / hostname
     port: 22
@@ -268,10 +267,10 @@ Web profile 不受影响：TUI 层在缺少终端接缝时静默关闭。按键�
 DSH 的 `dsh` 可能不在某些 shell 的 PATH（比如 Windows PowerShell 里在某个仓库目录下），所以同时列出 `dsh` 与 `npx` 两种写法。操作都要用 `--profile <name>` 指定 profile（一般 `web`）：
 
 ```bash
-# 安装（从 npm 拉到 profile）
-dsh plugin --profile web add dsh-remote@2
+# 安装（从本地源码目录）
+dsh plugin --profile web add ./dsh-remote-easy
 # 同一效果：当 `dsh` 不在 PATH 时用 npx
-npx --yes @deepseek-ai/dsh plugin --profile web add dsh-remote@2
+npx --yes @deepseek-ai/dsh plugin --profile web add ./dsh-remote-easy
 
 # 确认已装
 dsh plugin --profile web list
@@ -281,9 +280,9 @@ npx --yes @deepseek-ai/dsh plugin --profile web list
 dsh --profile web
 npx --yes @deepseek-ai/dsh --profile web   # 访问 http://127.0.0.1:3080
 
-# 迭代用本地源码替换 npm 版（便于改 dsh 插件代码后即测）
-npx --yes @deepseek-ai/dsh plugin --profile web add D:/path/to/dsh-remote
-npx --yes @deepseek-ai/dsh plugin --profile web remove dsh-remote   # 恢复用发行版
+# 迭代用本地源码替换已安装版本（便于改 dsh 插件代码后即测）
+npx --yes @deepseek-ai/dsh plugin --profile web add /path/to/dsh-remote-easy
+npx --yes @deepseek-ai/dsh plugin --profile web remove dsh-remote-easy
 ```
 
 启动成功后，设置 →「远程工作区」会出现；「Add workspace」流程会带「本机 / 远程」两个 tab（见上方效果图）。

@@ -123,7 +123,7 @@ test('execution chip shows the backend and performs an explicit switch', async (
     let tree = await ui.settleComponent(body, { sessionId: 'remote' })
     await ui.button(tree, /改用官方 SSH/).el.props.onClick()
     tree = await ui.settleComponent(body, { sessionId: 'remote' })
-    assert.ok(ui.button(tree, /切回 dsh-remote/))
+    assert.ok(ui.button(tree, /切回 DSH Remote Easy/))
     assert.equal(tree.props['data-rw-execution'], 'official')
     assert.ok(calls.some(call => call.url === '/dsh-remote/environment' && JSON.parse(call.options.body).action === 'official'))
   } finally { ui.dispose() }

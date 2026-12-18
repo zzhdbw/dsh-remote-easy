@@ -1,26 +1,24 @@
 [Back to overview](../README.en.md) · [中文说明](./reference.zh.md)
 
-# dsh-remote detailed reference
+# DSH Remote Easy detailed reference
 
 Tools, configuration, remote interfaces, TUI, troubleshooting and contributor credits are retained here. Start with the [overview](../README.en.md) for everyday use.
 
 [Tools and features](#features) · [Configuration](#configuration) · [Troubleshooting](#faq--troubleshooting) · [Compatibility](#dsh-version-compatibility)
 
-**English** · [中文](https://github.com/flymysql/dsh-remote/blob/main/README.md)
+**English** · [中文](./reference.zh.md)
 
 ---
 
-# dsh-remote
+# DSH Remote Easy
 
-[![npm version](https://img.shields.io/npm/v/dsh-remote)](https://www.npmjs.com/package/dsh-remote)
-[![downloads](https://img.shields.io/npm/dw/dsh-remote)](https://www.npmjs.com/package/dsh-remote)
-[![downloads](https://img.shields.io/npm/dm/dsh-remote)](https://www.npmjs.com/package/dsh-remote)
-[![license](https://img.shields.io/github/license/flymysql/dsh-remote)](https://github.com/flymysql/dsh-remote/blob/main/LICENSE)
+[![GitHub release](https://img.shields.io/github/v/release/zzhdbw/dsh-remote-easy)](https://github.com/zzhdbw/dsh-remote-easy/releases)
+[![license](https://img.shields.io/github/license/zzhdbw/dsh-remote-easy)](https://github.com/zzhdbw/dsh-remote-easy/blob/main/LICENSE)
 [![dsh-plugin](https://img.shields.io/badge/topic-dsh--plugin-7a3ef3)](https://github.com/topics/dsh-plugin)
 
-Maintained by [@flymysql](https://github.com/flymysql) · [Homepage](https://flymysql.github.io/dsh-remote/) · [Usage stats](https://flymysql.github.io/dsh-remote/stats/) · [Blog](https://gitpull.cn) · [Discussions](https://github.com/flymysql/dsh-remote/discussions) · [Issues](https://github.com/flymysql/dsh-remote/issues) · [中文说明](https://github.com/flymysql/dsh-remote/blob/main/README.md)
+**DSH Remote Easy** (package `dsh-remote-easy`) is a compatibility fork of [flymysql/dsh-remote](https://github.com/flymysql/dsh-remote), maintained by [@zzhdbw](https://github.com/zzhdbw); the original project is maintained by [@flymysql](https://github.com/flymysql) and its community. Based on 2.0.0, this fork supports the current **DSH 0.3.0-rc.4** and keeps the original features and configuration. HTTP routes, resource URIs and `.dsh-remote-*` data files retain their original prefix for compatibility with existing data.
 
-![dsh-remote — make any SSH machine a real DSH workspace](https://raw.githubusercontent.com/flymysql/dsh-remote/main/docs/cover.png)
+![DSH Remote Easy — make any SSH machine a real DSH workspace](https://raw.githubusercontent.com/flymysql/dsh-remote/main/docs/cover.png)
 
 **Remote-work assistant for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH).**
 
@@ -124,12 +122,12 @@ Automatic mode starts checking immediately when enabled, checks every 30 minutes
 
 ### DSH version compatibility
 
-**DSH 0.3.0-rc.3 rejects 1.6.11 ([#453](https://github.com/flymysql/dsh-remote/issues/453)).** During pnpm’s [default 24-hour waiting period](https://pnpm.io/settings/dependency-resolution#minimumreleaseage), both a bare package name and `@latest` can select an older release. Use `dsh-remote@2` to request the 2.x line or enter `dsh-remote@2.0.0` in the **Package name or address** field under **Add plugin**. `dsh-remote@1.6.12` also supports rc.3. The plugin’s automatic updater is enabled by default and may upgrade it to 2.x. If your environment strictly enforces the waiting period, retry once the release is old enough. Leave compatibility checks enabled.
+**DSH 0.3.0-rc.4 support**: install this fork, `dsh-remote-easy`. Both its `engines.dsh` and DSH peer ranges include `0.3.0-rc.4`. Upstream npm `dsh-remote@2.0.0` only declares support through `0.3.0-rc.3`, so DSH 0.3.0-rc.4 rejects it with `incompatible-version` ([#453](https://github.com/flymysql/dsh-remote/issues/453)).
 
 The plugin supports the 0.1 and 0.2 versions listed below plus `0.3.0-rc.1`, `0.3.0-rc.2`, `0.3.0-rc.3` and `0.3.0-rc.4`. DSH checks compatibility before loading a bundle. When the versions are incompatible, it skips the entire bundle, including the settings panel and `rw_*` tools. The log shows a message like this.
 
 ```
-dsh: skipping profile bundle "dsh-remote": Error: Plugin dsh-remote@… is incompatible …
+dsh: skipping profile bundle "dsh-remote-easy": Error: Plugin dsh-remote-easy@… is incompatible …
 ```
 
 A caret on `0.x` is locked to that minor line (`^0.1.x` cannot admit `0.2.x`, and vice versa), so since **0.8.29** the ranges are cross-line intervals. The current legacy cap is `<0.2.3-0`, with exact exceptions for the verified `0.2.3-alpha.4`, `0.3.0-rc.1`, `0.3.0-rc.2`, `0.3.0-rc.3` and `0.3.0-rc.4`. These loaders prefer top-level `engines.dsh`, while normal npm peer resolution uses default semver rules; both are covered. **If you are below 0.8.29, upgrade the plugin before you upgrade DSH.**
@@ -154,17 +152,18 @@ A compatibility path for the [official DeepSeek Harness Desktop](https://github.
 
 Verified: host startup, IPC requests, real SSH read-only connect/list/read, and per-session routing (sidebar `/ls` `/read` `/write` `/fs` with `sessionId`). The native file-tab GUI, failed/cancelled dialogs and non-macOS hosts remain experimental. The Desktop installer may need an explicit policy for the optional `ssh2` / `cpu-features` build scripts.
 
-### Published Web bundle
+### Web bundle from source
 
 ```bash
-dsh plugin --profile web add dsh-remote@2
+git clone https://github.com/zzhdbw/dsh-remote-easy.git
+dsh plugin --profile web add ./dsh-remote-easy
 ```
 
 Since **v0.8.18** it installs and mounts only itself; the Web sidebar ([dsh-better-sidebar](https://www.npmjs.com/package/dsh-better-sidebar)) is optional. DSH Web hosts with the native sidebar already have a remote file explorer/editor; better-sidebar is an optional alternative.
 
 > **Upgrading from 0.7.2–0.8.17:** the embedded sidebar goes away; any old profile override for `id: dsh-remote-sidebar` can be removed.
 
-(or `npm install dsh-remote` + add `- id: dsh-remote / name: dsh-remote` in `cordis.patch.yml`).
+(or add `- id: dsh-remote-easy / name: dsh-remote-easy` in `cordis.patch.yml` manually).
 
 ## Quick start
 
@@ -239,8 +238,8 @@ dsh-tui itself** (everything registers through its plugin seams).
 
 ```bash
 # On a machine that already runs dsh-tui this is the only step; a local checkout works too
-dsh plugin --profile dsh-tui add dsh-remote
-# or: dsh plugin --profile dsh-tui add /path/to/dsh-remote
+dsh plugin --profile dsh-tui add ./dsh-remote-easy
+# or: dsh plugin --profile dsh-tui add /path/to/dsh-remote-easy
 ```
 
 Restart dsh-tui afterwards. What you get:
@@ -258,8 +257,8 @@ Provide a default machine in `cordis.patch.yml`:
 
 ```yaml
 # Example only — use values for your own machine.
-- id: dsh-remote
-  name: dsh-remote
+- id: dsh-remote-easy
+  name: dsh-remote-easy
   config:
     host: 203.0.113.10   # or your real host / hostname
     port: 22
@@ -276,10 +275,10 @@ If `host` is empty the plugin starts disconnected and you configure machines in 
 Installing and driving DSH may live in different shells, so both the `dsh` binary and the `npx` form are shown. Always tell DSH **which profile** to use with `--profile <name>` (usually `web`).
 
 ```bash
-# install the bundle into a profile (npm is pulled by pnpm; recommended)
-dsh plugin --profile web add dsh-remote@2
+# install the bundle into a profile from the local checkout
+dsh plugin --profile web add ./dsh-remote-easy
 # same but when `dsh` is not on PATH (e.g. Windows PowerShell inside a repo)
-npx --yes @deepseek-ai/dsh plugin --profile web add dsh-remote@2
+npx --yes @deepseek-ai/dsh plugin --profile web add ./dsh-remote-easy
 
 # confirm it is installed wire
 dsh plugin --profile web list
@@ -289,9 +288,9 @@ npx --yes @deepseek-ai/dsh plugin --profile web list
 dsh --profile web
 npx --yes @deepseek-ai/dsh --profile web   # http://127.0.0.1:3080
 
-# use a local checkout instead of the npm version (dev iteration)
-npx --yes @deepseek-ai/dsh plugin --profile web add /path/to/dsh-remote
-npx --yes @deepseek-ai/dsh plugin --profile web remove dsh-remote   # back to release
+# use a local checkout instead of the installed version (dev iteration)
+npx --yes @deepseek-ai/dsh plugin --profile web add /path/to/dsh-remote-easy
+npx --yes @deepseek-ai/dsh plugin --profile web remove dsh-remote-easy
 ```
 
 After a successful start, `Settings → 远程工作区` appears and the "Add workspace" flow gains the 本机 / 远程 tabs (screenshots above).

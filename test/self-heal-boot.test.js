@@ -54,7 +54,7 @@ function makeTarball(files) {
 // URL serves the bytes.
 function tarballFetch(tarball) {
   return async (url) => {
-    if (/\/dsh-remote\/[^/]+$/.test(String(url))) {
+    if (/\/dsh-remote-easy\/[^/]+$/.test(String(url))) {
       return {
         ok: true,
         status: 200,
@@ -352,4 +352,3 @@ test('the package entry point resolves to lib/boot.js', async () => {
   const healImports = [...healSrc.matchAll(/^import .* from '(\.[^']+)'/gm)].map((m) => m[1])
   assert.deepEqual(healImports, ['./update.js'])
 })
-

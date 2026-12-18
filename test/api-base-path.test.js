@@ -43,7 +43,7 @@ function loadClient(baseURI, protocol = 'https:') {
       clearTimeout: timers.clearTimeout,
       __ModuleLoader__: {
         load({ id, factory }) {
-          assert.equal(id, 'dsh-remote')
+          assert.equal(id, 'dsh-remote-easy')
           plugin = factory(() => React)
         },
       },

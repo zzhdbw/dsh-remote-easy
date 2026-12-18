@@ -1,16 +1,22 @@
 {
-  "name": "dsh-remote",
-  "version": "2.0.0",
-  "description": "SSH remote workspaces for DeepSeek Harness: parallel projects across hosts, remote file browsing and editing, recursive search, terminals, Git diffs, and workspace-bound Agent tools to edit, build and test remotely. Optional IDE layout.",
+  "name": "dsh-remote-easy",
+  "version": "2.0.1",
+  "description": "DSH Remote Easy: SSH remote workspaces for DeepSeek Harness with remote file browsing and editing, recursive search, terminals, Git diffs, and workspace-bound Agent tools. Supports DSH 0.3.0-rc.4. Optional IDE layout.",
   "license": "MIT",
   "author": "flymysql <flyphp@outlook.com>",
-  "homepage": "https://flymysql.github.io/dsh-remote/",
+  "contributors": [
+    {
+      "name": "zzhdbw",
+      "url": "https://github.com/zzhdbw"
+    }
+  ],
+  "homepage": "https://github.com/zzhdbw/dsh-remote-easy#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/flymysql/dsh-remote.git"
+    "url": "git+https://github.com/zzhdbw/dsh-remote-easy.git"
   },
   "bugs": {
-    "url": "https://github.com/flymysql/dsh-remote/issues"
+    "url": "https://github.com/zzhdbw/dsh-remote-easy/issues"
   },
   "keywords": [
     "deepseek-harness",
@@ -24,7 +30,8 @@
     "plugin",
     "remote-workspace",
     "remote-development",
-    "sftp"
+    "sftp",
+    "dsh-remote-easy"
   ],
   "type": "module",
   "main": "lib/boot.js",

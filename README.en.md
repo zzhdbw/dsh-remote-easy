@@ -1,16 +1,14 @@
-**English** · [中文](https://github.com/flymysql/dsh-remote/blob/main/README.md)
+**English** · [中文](./README.md)
 
-# dsh-remote
+# DSH Remote Easy
 
-[![npm version](https://img.shields.io/npm/v/dsh-remote)](https://www.npmjs.com/package/dsh-remote)
-[![downloads](https://img.shields.io/npm/dw/dsh-remote)](https://www.npmjs.com/package/dsh-remote)
-[![downloads](https://img.shields.io/npm/dm/dsh-remote)](https://www.npmjs.com/package/dsh-remote)
-[![license](https://img.shields.io/github/license/flymysql/dsh-remote)](https://github.com/flymysql/dsh-remote/blob/main/LICENSE)
+[![GitHub release](https://img.shields.io/github/v/release/zzhdbw/dsh-remote-easy)](https://github.com/zzhdbw/dsh-remote-easy/releases)
+[![license](https://img.shields.io/github/license/zzhdbw/dsh-remote-easy)](https://github.com/zzhdbw/dsh-remote-easy/blob/main/LICENSE)
 [![dsh-plugin](https://img.shields.io/badge/topic-dsh--plugin-7a3ef3)](https://github.com/topics/dsh-plugin)
 
-Maintained by [@flymysql](https://github.com/flymysql) · [Homepage](https://flymysql.github.io/dsh-remote/) · [Usage stats](https://flymysql.github.io/dsh-remote/stats/) · [Blog](https://gitpull.cn) · [Discussions](https://github.com/flymysql/dsh-remote/discussions) · [Issues](https://github.com/flymysql/dsh-remote/issues) · [中文说明](https://github.com/flymysql/dsh-remote/blob/main/README.md)
+**DSH Remote Easy** (package `dsh-remote-easy`) is a compatibility fork of [flymysql/dsh-remote](https://github.com/flymysql/dsh-remote), maintained by [@zzhdbw](https://github.com/zzhdbw); the original project is maintained by [@flymysql](https://github.com/flymysql) and its community. Based on 2.0.0, this fork supports the current **DSH 0.3.0-rc.4** and keeps the original features and configuration. For compatibility with existing data, HTTP routes `/dsh-remote/*`, resource URIs and `.dsh-remote-*` data files retain their original prefix.
 
-![dsh-remote — remote projects, complete context](https://raw.githubusercontent.com/flymysql/dsh-remote/main/docs/shots/workspace-overview.png)
+![DSH Remote Easy — remote projects, complete context](https://raw.githubusercontent.com/flymysql/dsh-remote/main/docs/shots/workspace-overview.png)
 
 Turn SSH hosts into everyday development workspaces in [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): manage projects across hosts, browse and edit remote files, search names and contents, use terminals, inspect Git diffs and open local/reverse port tunnels. Agents read and write files, run commands, build and test in their assigned remote workspace. Multiple workspaces can run independently in parallel.
 
@@ -20,17 +18,16 @@ Use the normal layout or choose the optional **three-column IDE layout** to view
 
 ## Install
 
-In DSH, open **Plugins → Add plugin**, enter `dsh-remote@2` in **Package name or address**, then click **Install** and **Enable now**. For DSH Web, you can also run this command locally.
+If the upstream `dsh-remote` package is installed, remove it in Plugins first: both packages use the same `/dsh-remote` route prefix and cannot be enabled together. Clone this repository and install it from the local directory:
 
 ```bash
-dsh plugin --profile web add dsh-remote@2
+git clone https://github.com/zzhdbw/dsh-remote-easy.git
+dsh plugin --profile web add ./dsh-remote-easy
 ```
 
-For DSH 0.3.0-rc.4, choose a plugin release that lists this version in `engines.dsh`. The npm package `dsh-remote@2.0.0` supports DSH up to rc.3.
+You can also choose this local directory in **Plugins → Add plugin**, or download `dsh-remote-easy-2.0.1.tgz` from [Releases](https://github.com/zzhdbw/dsh-remote-easy/releases).
 
-If DSH 0.3.0-rc.3 rejects 1.6.11, specify `dsh-remote@2.0.0`. `dsh-remote@1.6.12` also supports this DSH version. [Why did DSH select an older version?](https://github.com/flymysql/dsh-remote/blob/main/docs/reference.en.md#dsh-version-compatibility)
-
-After installation or an upgrade, restart DSH Web and refresh the page. Check automatic-update status under Settings → Remote workspaces → Preferences.
+This fork's `engines.dsh` explicitly includes **DSH 0.3.0-rc.4**. After installation or an upgrade, restart DSH and refresh the page. Check automatic-update status under Settings → Remote workspaces → Preferences.
 
 ## Start in 3 steps
 

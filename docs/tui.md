@@ -331,9 +331,9 @@ WORKSPACE_BUSY | INTERNAL`（`VALIDATION` = 调用方输入不可用，如缺 ho
 ## 6. 安装
 
 ```bash
-# 一次性：把 dsh-remote 装进 TUI profile（profile 已存在时跳过第一条）
+# 一次性：把 dsh-remote-easy 装进 TUI profile（profile 已存在时跳过第一条）
 dsh plugin --profile dsh-tui add @deepseek-harness-tui/dsh-tui@<版本>
-dsh plugin --profile dsh-tui add dsh-remote          # 或本地路径 /abs/path/to/dsh-remote
+dsh plugin --profile dsh-tui add ./dsh-remote-easy          # 或本地路径 /abs/path/to/dsh-remote-easy
 # 重启 dsh-tui 后生效
 ```
 
@@ -344,8 +344,8 @@ export HOME=/tmp/dsh-remote-sandbox/home
 export DSH_HOME=/tmp/dsh-remote-sandbox/dsh
 # ① 用 dsh-tui 启动器自举 profile（或 `dsh plugin --profile tuidev add …`）
 # ② 装本地插件：pnpm 需要读写自己的 store，沙箱下通常要显式指定
-dsh plugin --profile tuidev add /path/to/dsh-remote
-dsh --profile tuidev --dump-config | grep -A2 'id: dsh-remote'
+dsh plugin --profile tuidev add /path/to/dsh-remote-easy
+dsh --profile tuidev --dump-config | grep -A2 'id: dsh-remote-easy'
 ```
 
 两条环境坑（本机实测）：

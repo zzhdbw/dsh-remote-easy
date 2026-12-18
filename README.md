@@ -1,16 +1,14 @@
-[English](https://github.com/flymysql/dsh-remote/blob/main/README.en.md) · **中文**
+[English](./README.en.md) · **中文**
 
-# dsh-remote
+# DSH Remote Easy
 
-[![npm version](https://img.shields.io/npm/v/dsh-remote)](https://www.npmjs.com/package/dsh-remote)
-[![downloads](https://img.shields.io/npm/dw/dsh-remote)](https://www.npmjs.com/package/dsh-remote)
-[![downloads](https://img.shields.io/npm/dm/dsh-remote)](https://www.npmjs.com/package/dsh-remote)
-[![license](https://img.shields.io/github/license/flymysql/dsh-remote)](https://github.com/flymysql/dsh-remote/blob/main/LICENSE)
+[![GitHub release](https://img.shields.io/github/v/release/zzhdbw/dsh-remote-easy)](https://github.com/zzhdbw/dsh-remote-easy/releases)
+[![license](https://img.shields.io/github/license/zzhdbw/dsh-remote-easy)](https://github.com/zzhdbw/dsh-remote-easy/blob/main/LICENSE)
 [![dsh-plugin](https://img.shields.io/badge/topic-dsh--plugin-7a3ef3)](https://github.com/topics/dsh-plugin)
 
-由 [@flymysql](https://github.com/flymysql) 维护 · [主页](https://flymysql.github.io/dsh-remote/) · [用量统计](https://flymysql.github.io/dsh-remote/stats/) · [博客](https://gitpull.cn) · [讨论区](https://github.com/flymysql/dsh-remote/discussions) · [Issue](https://github.com/flymysql/dsh-remote/issues) · [English](https://github.com/flymysql/dsh-remote/blob/main/README.en.md)
+**DSH Remote Easy**（包名 `dsh-remote-easy`）是 [flymysql/dsh-remote](https://github.com/flymysql/dsh-remote) 的兼容性分支，由 [@zzhdbw](https://github.com/zzhdbw) 维护；原项目由 [@flymysql](https://github.com/flymysql) 与社区共同维护。本分支基于 2.0.0 并支持当前 **DSH 0.3.0-rc.4**，保留原有功能与配置。为兼容已有数据，HTTP 路由 `/dsh-remote/*`、资源 URI 和 `.dsh-remote-*` 数据文件继续保留旧前缀。
 
-![dsh-remote —— 远程项目，完整上下文](https://raw.githubusercontent.com/flymysql/dsh-remote/main/docs/shots/workspace-overview.png)
+![DSH Remote Easy —— 远程项目，完整上下文](https://raw.githubusercontent.com/flymysql/dsh-remote/main/docs/shots/workspace-overview.png)
 
 在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 中，把 SSH 主机变成日常开发工作区：管理多主机项目，浏览和编辑远程文件、递归搜索文件与内容、使用终端、查看 Git 差异、建立本地/反向端口隧道；让 Agent 在所属远程工作区中读写文件、执行命令、构建和测试。多个工作区可独立并行。
 
@@ -20,17 +18,16 @@
 
 ## 安装
 
-在 DSH 中打开「插件 → 添加插件」，在「包名或地址」输入 `dsh-remote@2`，安装后点「立即启用」。使用 DSH Web 也可以在本机运行以下命令。
+如果已经安装上游 `dsh-remote`，请先在插件管理中移除它（两个包使用相同的 `/dsh-remote` 路由前缀，不能同时启用）。克隆本仓库后，从本地目录安装：
 
 ```bash
-dsh plugin --profile web add dsh-remote@2
+git clone https://github.com/zzhdbw/dsh-remote-easy.git
+dsh plugin --profile web add ./dsh-remote-easy
 ```
 
-使用 DSH 0.3.0-rc.4 时，请选择 `engines.dsh` 明确包含该版本的插件包。npm 上的 `dsh-remote@2.0.0` 仅支持到 rc.3。
+也可以用 DSH 的「插件 → 添加插件」选择这个本地目录，或从 [Releases](https://github.com/zzhdbw/dsh-remote-easy/releases) 下载 `dsh-remote-easy-2.0.1.tgz` 安装包。
 
-如果 DSH 0.3.0-rc.3 提示 1.6.11 不兼容，请指定 `dsh-remote@2.0.0`。`dsh-remote@1.6.12` 也支持该宿主版本。[为什么会选到旧版？](https://github.com/flymysql/dsh-remote/blob/main/docs/reference.zh.md#dsh-版本兼容性)
-
-安装或升级后，重启 DSH Web 并刷新页面。自动更新状态在设置 → 远程工作区 → 插件偏好中查看。
+本分支的 `engines.dsh` 明确包含 **DSH 0.3.0-rc.4**。安装或升级后，重启 DSH 并刷新页面。自动更新状态在设置 → 远程工作区 → 插件偏好中查看。
 
 ## 3 步开始
 

@@ -157,9 +157,9 @@ test('alpha admit uses a Connection proxy scoped with its authentication service
   assert.equal(admissions, 1)
 })
 
-test('bundle mounts only dsh-remote and never hard-mounts better-sidebar', () => {
+test('bundle mounts only dsh-remote-easy and never hard-mounts better-sidebar', () => {
   const patch = readFileSync(new URL('../cordis.patch.yml', import.meta.url), 'utf8')
-  assert.match(patch, /id:\s*dsh-remote\s*\n\s*name:\s*['"]dsh-remote['"]/)
+  assert.match(patch, /id:\s*dsh-remote-easy\s*\n\s*name:\s*['"]dsh-remote-easy['"]/)
   assert.doesNotMatch(patch, /name:\s*['"]dsh-better-sidebar['"]/)
   assert.doesNotMatch(patch, /id:\s*dsh-remote-sidebar/)
 })

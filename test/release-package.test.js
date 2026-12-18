@@ -47,7 +47,7 @@ test('the real package audit handles archive directories containing spaces and d
   execFileSync('tar',['-czf','candidate.tgz','package'],{cwd:directory})
   const result=verifyReleasePackage(path.join(directory,'candidate.tgz'))
   assert.equal(result.version,manifest.version)
-  assert.equal(result.name,'dsh-remote')
+  assert.equal(result.name,'dsh-remote-easy')
   assert.ok(result.files>=files.length)
   assert.match(result.sha256,/^[a-f0-9]{64}$/)
 })

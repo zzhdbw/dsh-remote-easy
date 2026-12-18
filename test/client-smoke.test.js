@@ -81,7 +81,7 @@ test('lib/client.js registers through the module loader and its apply() runs', (
   const run = new Function('window', 'document', 'setTimeout', 'clearTimeout', 'console', 'require', `${src}\n//# sourceURL=lib/client.js`)
   run(sandbox.window, sandbox.document, timers.setTimeout, timers.clearTimeout, console, requireStub)
   assert.ok(loaded, 'the script must register a module')
-  assert.equal(loaded.id, 'dsh-remote')
+  assert.equal(loaded.id, 'dsh-remote-easy')
   assert.equal(typeof loaded.factory, 'function')
 
   const mod = loaded.factory(requireStub)
